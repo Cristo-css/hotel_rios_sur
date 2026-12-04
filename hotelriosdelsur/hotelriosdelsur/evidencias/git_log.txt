@@ -1,2 +1,6 @@
+7a32849 test: evidencias despues de correcciones
+315b00a fix(H-01): validar formato y digito verificador del RUT
+1caff27 fix(H-02): zona horaria America/Santiago
+6938e1b test: evidencias antes de correcciones (5 fallos esperados)
 16c4abf test: suite inicial y evidencias antes de correcciones
 0e90187 chore: linea base del prototipo antes de pruebas

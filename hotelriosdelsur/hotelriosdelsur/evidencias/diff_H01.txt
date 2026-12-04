@@ -1,0 +1,67 @@
+commit 315b00a49855a50c7beb2e40b14e346fa06650ae
+Author: Cristo-css <Biprotoporos@proton.me>
+Date:   Fri Dec 4 16:51:45 2026 -0300
+
+    fix(H-01): validar formato y digito verificador del RUT
+
+diff --git a/hotelriosdelsur/hotelriosdelsur/hotelApp/forms.py b/hotelriosdelsur/hotelriosdelsur/hotelApp/forms.py
+index ef9c5b6..fe44c54 100644
+--- a/hotelriosdelsur/hotelriosdelsur/hotelApp/forms.py
++++ b/hotelriosdelsur/hotelriosdelsur/hotelApp/forms.py
+@@ -2,6 +2,7 @@ from django import forms
+ from django.conf import settings
+ from pathlib import Path
+ from .models import Habitacion
++from .validators import normalizar_rut, validar_rut
+ from .models import Huesped
+ from .models import Reserva
+ from django.contrib.auth.models import User
+@@ -77,6 +78,11 @@ class HuespedForm(forms.ModelForm):
+             'correo': 'Correo electrónico'
+         }
+ 
++    def clean_rut(self):
++        rut = normalizar_rut(self.cleaned_data['rut'])
++        validar_rut(rut)
++        return rut
++
+ class ReservaForm(forms.ModelForm):
+     class Meta:
+         model = Reserva
+@@ -181,7 +187,8 @@ class RegistroClienteForm(UserCreationForm):
+             campo.widget.attrs['class'] = 'form-control'
+ 
+     def clean_rut(self):
+-        rut = self.cleaned_data['rut'].strip().upper()
++        rut = normalizar_rut(self.cleaned_data['rut'])
++        validar_rut(rut)
+         if Cliente.objects.filter(rut__iexact=rut).exists():
+             raise forms.ValidationError(
+                 'Este RUT ya se encuentra registrado.'
+diff --git a/hotelriosdelsur/hotelriosdelsur/hotelApp/validators.py b/hotelriosdelsur/hotelriosdelsur/hotelApp/validators.py
+new file mode 100644
+index 0000000..5d4ea3f
+--- /dev/null
++++ b/hotelriosdelsur/hotelriosdelsur/hotelApp/validators.py
+@@ -0,0 +1,21 @@
++import re
++from django.core.exceptions import ValidationError
++
++
++def normalizar_rut(valor):
++    return valor.replace('.', '').replace(' ', '').strip().upper()
++
++
++def validar_rut(valor):
++    rut = normalizar_rut(valor)
++    if not re.fullmatch(r'\d{7,8}-[\dK]', rut):
++        raise ValidationError('Ingrese un RUT válido, por ejemplo 12345678-5.')
++    cuerpo, dv = rut.split('-')
++    suma, factor = 0, 2
++    for digito in reversed(cuerpo):
++        suma += int(digito) * factor
++        factor = 2 if factor == 7 else factor + 1
++    resto = 11 - suma % 11
++    esperado = '0' if resto == 11 else 'K' if resto == 10 else str(resto)
++    if dv != esperado:
++        raise ValidationError('El dígito verificador del RUT no es válido.')

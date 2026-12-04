@@ -1,0 +1,19 @@
+commit 1caff270b0315df04fe9ec69378bd4776f561dcb
+Author: Cristo-css <Biprotoporos@proton.me>
+Date:   Fri Dec 4 16:51:45 2026 -0300
+
+    fix(H-02): zona horaria America/Santiago
+
+diff --git a/hotelriosdelsur/hotelriosdelsur/hotelriosdelsur/settings.py b/hotelriosdelsur/hotelriosdelsur/hotelriosdelsur/settings.py
+index 663cd8c..e641562 100644
+--- a/hotelriosdelsur/hotelriosdelsur/hotelriosdelsur/settings.py
++++ b/hotelriosdelsur/hotelriosdelsur/hotelriosdelsur/settings.py
+@@ -108,7 +108,7 @@ AUTH_PASSWORD_VALIDATORS = [
+ 
+ LANGUAGE_CODE = 'en-us'
+ 
+-TIME_ZONE = 'UTC'
++TIME_ZONE = 'America/Santiago'
+ 
+ USE_I18N = True
+ 
