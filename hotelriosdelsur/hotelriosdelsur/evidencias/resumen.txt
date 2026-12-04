@@ -1,0 +1,16 @@
+16c4abf test: suite inicial y evidencias antes de correcciones
+0e90187 chore: linea base del prototipo antes de pruebas
+---
+111:TIME_ZONE = 'UTC'
+ls: no se puede acceder a 'hotelApp/validators.py': No existe el archivo o el directorio
+---
+?? evidencias/
+---
+TOTAL                                                                        688    108    84%
+=========================== short test summary info ============================
+FAILED hotelApp/tests.py::test_h01_huesped_rechaza_rut_chileno_invalido[abc]
+FAILED hotelApp/tests.py::test_h01_huesped_rechaza_rut_chileno_invalido[12345678-0]
+FAILED hotelApp/tests.py::test_h01b_registro_rechaza_rut_chileno_invalido[abc]
+FAILED hotelApp/tests.py::test_h01b_registro_rechaza_rut_chileno_invalido[12345678-0]
+FAILED hotelApp/tests.py::test_h02_zona_horaria_corresponde_a_chile - Asserti...
+======================== 5 failed, 30 passed in 13.13s =========================

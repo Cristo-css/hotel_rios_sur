@@ -1,0 +1,2 @@
+111:TIME_ZONE = 'UTC'
+ls: no se puede acceder a 'hotelApp/validators.py': No existe el archivo o el directorio
