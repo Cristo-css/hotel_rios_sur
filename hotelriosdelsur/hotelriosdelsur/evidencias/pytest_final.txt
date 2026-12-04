@@ -1,0 +1,70 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/protoporos/Escritorio/Inacap/Cuarto semestre/Ingenieria en software/Cuarta_Evaluacion/Hotel_rios_del_sur-main/hotelriosdelsur/hotelriosdelsur/entorno_virtual/bin/python3
+cachedir: .pytest_cache
+django: version: 5.2.17, settings: hotelriosdelsur.settings (from ini)
+rootdir: /home/protoporos/Escritorio/Inacap/Cuarto semestre/Ingenieria en software/Cuarta_Evaluacion/Hotel_rios_del_sur-main/hotelriosdelsur/hotelriosdelsur
+configfile: pytest.ini
+plugins: platformdirs-4.14.9, django-4.14.0, cov-7.1.0
+collecting ... collected 37 items
+
+hotelApp/tests.py::test_pt01_calculo_de_noches_y_precio PASSED           [  2%]
+hotelApp/tests.py::test_pt02_fechas_invertidas_son_rechazadas PASSED     [  5%]
+hotelApp/tests.py::test_pt03_reserva_superpuesta_es_rechazada PASSED     [  8%]
+hotelApp/tests.py::test_pt04_habitacion_fuera_de_servicio_no_se_reserva PASSED [ 10%]
+hotelApp/tests.py::test_pt05_habitacion_valida_es_aceptada PASSED        [ 13%]
+hotelApp/tests.py::test_pt06_habitacion_rechaza_valores_no_positivos[precio-0] PASSED [ 16%]
+hotelApp/tests.py::test_pt06_habitacion_rechaza_valores_no_positivos[precio--5] PASSED [ 18%]
+hotelApp/tests.py::test_pt06_habitacion_rechaza_valores_no_positivos[capacidad-0] PASSED [ 21%]
+hotelApp/tests.py::test_pt07_tipo_de_habitacion_fuera_de_la_lista_es_rechazado PASSED [ 24%]
+hotelApp/tests.py::test_pt08_huesped_con_rut_repetido_es_rechazado PASSED [ 27%]
+hotelApp/tests.py::test_pt09_registro_rechaza_contrasena_debil PASSED    [ 29%]
+hotelApp/tests.py::test_pt10_registro_rechaza_rut_ya_registrado PASSED   [ 32%]
+hotelApp/tests.py::test_pt11_disponibilidad_excluye_habitaciones_ocupadas PASSED [ 35%]
+hotelApp/tests.py::test_pt12_cliente_crea_reserva_pendiente_con_precio PASSED [ 37%]
+hotelApp/tests.py::test_pt13_admin_no_puede_crear_reserva_superpuesta PASSED [ 40%]
+hotelApp/tests.py::test_pt14_admin_confirma_reserva_pendiente PASSED     [ 43%]
+hotelApp/tests.py::test_pt15_admin_cancela_reserva_confirmada PASSED     [ 45%]
+hotelApp/tests.py::test_pt16_cancelar_por_get_no_modifica_la_reserva PASSED [ 48%]
+hotelApp/tests.py::test_pt17_cliente_cancela_su_reserva_futura PASSED    [ 51%]
+hotelApp/tests.py::test_pt18_cliente_no_cancela_el_dia_de_entrada PASSED [ 54%]
+hotelApp/tests.py::test_pt19_checkin_antes_de_la_fecha_es_rechazado PASSED [ 56%]
+hotelApp/tests.py::test_pt20_checkin_en_fecha_registra_estadia PASSED    [ 59%]
+hotelApp/tests.py::test_pt21_checkout_antes_de_la_salida_es_rechazado PASSED [ 62%]
+hotelApp/tests.py::test_pt22_checkout_en_fecha_finaliza_la_estadia PASSED [ 64%]
+hotelApp/tests.py::test_pt23_panel_sin_sesion_redirige_al_login PASSED   [ 67%]
+hotelApp/tests.py::test_pt24_panel_con_cuenta_de_cliente_es_rechazado PASSED [ 70%]
+hotelApp/tests.py::test_pt25_administrador_accede_al_panel PASSED        [ 72%]
+hotelApp/tests.py::test_pt26_cliente_no_cancela_reserva_ajena PASSED     [ 75%]
+hotelApp/tests.py::test_pt27_cierre_de_sesion_solo_por_post PASSED       [ 78%]
+hotelApp/tests.py::test_pt28_login_de_administrador_lleva_al_panel PASSED [ 81%]
+hotelApp/tests.py::test_h01_huesped_rechaza_rut_chileno_invalido[abc] PASSED [ 83%]
+hotelApp/tests.py::test_h01_huesped_rechaza_rut_chileno_invalido[12345678-0] PASSED [ 86%]
+hotelApp/tests.py::test_h01b_registro_rechaza_rut_chileno_invalido[abc] PASSED [ 89%]
+hotelApp/tests.py::test_h01b_registro_rechaza_rut_chileno_invalido[12345678-0] PASSED [ 91%]
+hotelApp/tests.py::test_h02_zona_horaria_corresponde_a_chile PASSED      [ 94%]
+hotelApp/tests.py::test_h03_django_sin_vulnerabilidades_conocidas PASSED [ 97%]
+hotelApp/tests.py::test_h04_configuracion_de_produccion_sin_advertencias PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                                                                       Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------------------------------------
+hotelApp/__init__.py                                                           0      0   100%
+hotelApp/admin.py                                                             25      0   100%
+hotelApp/apps.py                                                               4      0   100%
+hotelApp/forms.py                                                            111     13    88%   201, 207-222, 255, 265
+hotelApp/migrations/0001_initial.py                                            8      0   100%
+hotelApp/migrations/0002_reserva_cantidad_noches_reserva_precio_total.py       4      0   100%
+hotelApp/migrations/0003_habitacion_imagen.py                                  4      0   100%
+hotelApp/migrations/0004_alter_habitacion_imagen.py                            4      0   100%
+hotelApp/migrations/0005_alter_habitacion_tipo.py                              4      0   100%
+hotelApp/migrations/0006_alter_habitacion_tipo.py                              4      0   100%
+hotelApp/migrations/__init__.py                                                0      0   100%
+hotelApp/models.py                                                            72      5    93%   19, 88-89, 102, 107
+hotelApp/tests.py                                                            213      0   100%
+hotelApp/validators.py                                                        17      0   100%
+hotelApp/views.py                                                            253     88    65%   16, 28, 30, 45-48, 64-65, 69-78, 87, 97-98, 135-139, 143, 154-155, 168-174, 187-216, 229, 240, 257, 263-270, 275, 283, 293, 307, 315, 326-336, 350, 364-368, 379, 400-412, 423-428, 434, 439-440, 448
+--------------------------------------------------------------------------------------------------------
+TOTAL                                                                        723    106    85%
+============================= 37 passed in 18.38s ==============================

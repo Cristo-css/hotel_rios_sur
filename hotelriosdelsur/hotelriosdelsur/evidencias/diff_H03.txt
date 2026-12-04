@@ -1,0 +1,16 @@
+commit c4a39404cc6a4935c2c395db48fc03d784cb02cc
+Author: Cristo-css <Biprotoporos@proton.me>
+Date:   Fri Dec 4 17:04:25 2026 -0300
+
+    fix(H-03): actualizar Django a 5.2.17 (13 vulnerabilidades conocidas)
+
+diff --git a/hotelriosdelsur/hotelriosdelsur/requirements.txt b/hotelriosdelsur/hotelriosdelsur/requirements.txt
+index eb81fc7..f5fd642 100644
+--- a/hotelriosdelsur/hotelriosdelsur/requirements.txt
++++ b/hotelriosdelsur/hotelriosdelsur/requirements.txt
+@@ -1,4 +1,4 @@
+ asgiref==3.13.0
+-Django==5.0.14
++Django==5.2.17
+ PyMySQL==1.2.4
+ sqlparse==0.6.1
