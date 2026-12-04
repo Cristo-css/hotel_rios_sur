@@ -2,6 +2,7 @@ from django import forms
 from django.conf import settings
 from pathlib import Path
 from .models import Habitacion
+from .validators import normalizar_rut, validar_rut
 from .models import Huesped
 from .models import Reserva
 from django.contrib.auth.models import User
@@ -76,6 +77,11 @@ class HuespedForm(forms.ModelForm):
             'telefono': 'Teléfono',
             'correo': 'Correo electrónico'
         }
+
+    def clean_rut(self):
+        rut = normalizar_rut(self.cleaned_data['rut'])
+        validar_rut(rut)
+        return rut
 
 class ReservaForm(forms.ModelForm):
     class Meta:
@@ -181,7 +187,8 @@ class RegistroClienteForm(UserCreationForm):
             campo.widget.attrs['class'] = 'form-control'
 
     def clean_rut(self):
-        rut = self.cleaned_data['rut'].strip().upper()
+        rut = normalizar_rut(self.cleaned_data['rut'])
+        validar_rut(rut)
         if Cliente.objects.filter(rut__iexact=rut).exists():
             raise forms.ValidationError(
                 'Este RUT ya se encuentra registrado.'
