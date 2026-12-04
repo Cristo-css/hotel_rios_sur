@@ -1,0 +1,66 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/protoporos/Escritorio/Inacap/Cuarto semestre/Ingenieria en software/Cuarta_Evaluacion/Hotel_rios_del_sur-main/hotelriosdelsur/hotelriosdelsur/entorno_virtual/bin/python3
+cachedir: .pytest_cache
+django: version: 5.0.14, settings: hotelriosdelsur.settings (from ini)
+rootdir: /home/protoporos/Escritorio/Inacap/Cuarto semestre/Ingenieria en software/Cuarta_Evaluacion/Hotel_rios_del_sur-main/hotelriosdelsur/hotelriosdelsur
+configfile: pytest.ini
+plugins: platformdirs-4.14.9, django-4.14.0, cov-7.1.0
+collecting ... collected 37 items / 35 deselected / 2 selected
+
+hotelApp/tests.py::test_h03_django_sin_vulnerabilidades_conocidas FAILED [ 50%]
+hotelApp/tests.py::test_h04_configuracion_de_produccion_sin_advertencias FAILED [100%]
+
+=================================== FAILURES ===================================
+________________ test_h03_django_sin_vulnerabilidades_conocidas ________________
+
+    @pytest.mark.hallazgo
+    def test_h03_django_sin_vulnerabilidades_conocidas():
+        import django
+>       assert django.VERSION >= (5, 2, 17)
+E       AssertionError: assert (5, 0, 14, 'final', 0) >= (5, 2, 17)
+E        +  where (5, 0, 14, 'final', 0) = <module 'django' from '/home/protoporos/Escritorio/Inacap/Cuarto semestre/Ingenieria en software/Cuarta_Evaluacion/Hotel_rios_del_sur-main/hotelriosdelsur/hotelriosdelsur/entorno_virtual/lib/python3.12/site-packages/django/__init__.py'>.VERSION
+
+hotelApp/tests.py:337: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+Creating test database for alias 'default'...
+____________ test_h04_configuracion_de_produccion_sin_advertencias _____________
+
+    @pytest.mark.hallazgo
+    def test_h04_configuracion_de_produccion_sin_advertencias():
+        import os
+        import subprocess
+        import sys
+        entorno = dict(
+            os.environ,
+            DJANGO_DEBUG='False',
+            DJANGO_ALLOWED_HOSTS='hotel.example.cl',
+            DJANGO_SECRET_KEY='prueba-' + 'aB3xY7kQ' * 6,
+        )
+        resultado = subprocess.run(
+            [sys.executable, 'manage.py', 'check', '--deploy', '--fail-level', 'WARNING'],
+            cwd=settings.BASE_DIR, env=entorno, capture_output=True, text=True,
+        )
+>       assert resultado.returncode == 0, resultado.stderr
+E       AssertionError: SystemCheckError: System check identified some issues:
+E         
+E         WARNINGS:
+E         ?: (security.W004) You have not set a value for the SECURE_HSTS_SECONDS setting. If your entire site is served only over SSL, you may want to consider setting a value and enabling HTTP Strict Transport Security. Be sure to read the documentation first; enabling HSTS carelessly can cause serious, irreversible problems.
+E         ?: (security.W008) Your SECURE_SSL_REDIRECT setting is not set to True. Unless your site should be available over both SSL and non-SSL connections, you may want to either set this setting True or configure a load balancer or reverse-proxy server to redirect all connections to HTTPS.
+E         ?: (security.W009) Your SECRET_KEY has less than 50 characters, less than 5 unique characters, or it's prefixed with 'django-insecure-' indicating that it was generated automatically by Django. Please generate a long and random value, otherwise many of Django's security-critical features will be vulnerable to attack.
+E         ?: (security.W012) SESSION_COOKIE_SECURE is not set to True. Using a secure-only session cookie makes it more difficult for network traffic sniffers to hijack user sessions.
+E         ?: (security.W016) You have 'django.middleware.csrf.CsrfViewMiddleware' in your MIDDLEWARE, but you have not set CSRF_COOKIE_SECURE to True. Using a secure-only CSRF cookie makes it more difficult for network traffic sniffers to steal the CSRF token.
+E         ?: (security.W018) You should not have DEBUG set to True in deployment.
+E         ?: (security.W020) ALLOWED_HOSTS must not be empty in deployment.
+E         
+E         System check identified 7 issues (0 silenced).
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/protoporos/Escritorio/Inacap/Cuarto semestre/Ingenieria en software/Cuarta_Evaluacion/Hotel_rios_del_sur-main/hotelriosdelsur/hotelriosdelsur/entorno_virtual/bin/python3', 'manage.py', 'check', '--deploy', '--fail-level', 'WARNING'], returncode=1, stdout='', stderr="SystemCheckError: System check identified some issues:\n\nWARNINGS:\n?: (security.W004) You have not set a value for the SECURE_HSTS_SECONDS setting. If your entire site is served only over SSL, you may want to consider setting a value and enabling HTTP Strict Transport Security. Be sure to read the documentation first; enabling HSTS carelessly can cause serious, irreversible problems.\n?: (security.W008) Your SECURE_SSL_REDIRECT setting is not set to True. Unless your site should be available over both SSL and non-SSL connections, you may want to either set this setting True or configure a load balancer or reverse-proxy server to redirect all connections to HTTPS.\n?: (security.W009) Your SECRET_KEY has less than 50 characters, less than 5 unique characters, or it's prefixed with 'django-insecure-' indicating that it was generated automatically by Django. Please generate a long and random value, otherwise many of Django's security-critical features will be vulnerable to attack.\n?: (security.W012) SESSION_COOKIE_SECURE is not set to True. Using a secure-only session cookie makes it more difficult for network traffic sniffers to hijack user sessions.\n?: (security.W016) You have 'django.middleware.csrf.CsrfViewMiddleware' in your MIDDLEWARE, but you have not set CSRF_COOKIE_SECURE to True. Using a secure-only CSRF cookie makes it more difficult for network traffic sniffers to steal the CSRF token.\n?: (security.W018) You should not have DEBUG set to True in deployment.\n?: (security.W020) ALLOWED_HOSTS must not be empty in deployment.\n\nSystem check identified 7 issues (0 silenced).\n").returncode
+
+hotelApp/tests.py:355: AssertionError
+--------------------------- Captured stderr teardown ---------------------------
+Destroying test database for alias 'default'...
+=========================== short test summary info ============================
+FAILED hotelApp/tests.py::test_h03_django_sin_vulnerabilidades_conocidas - As...
+FAILED hotelApp/tests.py::test_h04_configuracion_de_produccion_sin_advertencias
+======================= 2 failed, 35 deselected in 1.63s =======================

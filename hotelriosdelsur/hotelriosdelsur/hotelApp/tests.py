@@ -328,3 +328,28 @@ def test_h01b_registro_rechaza_rut_chileno_invalido(rut):
 @pytest.mark.hallazgo
 def test_h02_zona_horaria_corresponde_a_chile():
     assert settings.TIME_ZONE == 'America/Santiago'
+
+
+# ------------------------------- Hallazgos de herramientas (H-03, H-04)
+@pytest.mark.hallazgo
+def test_h03_django_sin_vulnerabilidades_conocidas():
+    import django
+    assert django.VERSION >= (5, 2, 17)
+
+
+@pytest.mark.hallazgo
+def test_h04_configuracion_de_produccion_sin_advertencias():
+    import os
+    import subprocess
+    import sys
+    entorno = dict(
+        os.environ,
+        DJANGO_DEBUG='False',
+        DJANGO_ALLOWED_HOSTS='hotel.example.cl',
+        DJANGO_SECRET_KEY='prueba-' + 'aB3xY7kQ' * 6,
+    )
+    resultado = subprocess.run(
+        [sys.executable, 'manage.py', 'check', '--deploy', '--fail-level', 'WARNING'],
+        cwd=settings.BASE_DIR, env=entorno, capture_output=True, text=True,
+    )
+    assert resultado.returncode == 0, resultado.stderr
