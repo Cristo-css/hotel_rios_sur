@@ -37,84 +37,12 @@ hotelApp/tests.py::test_pt25_administrador_accede_al_panel PASSED        [ 77%]
 hotelApp/tests.py::test_pt26_cliente_no_cancela_reserva_ajena PASSED     [ 80%]
 hotelApp/tests.py::test_pt27_cierre_de_sesion_solo_por_post PASSED       [ 82%]
 hotelApp/tests.py::test_pt28_login_de_administrador_lleva_al_panel PASSED [ 85%]
-hotelApp/tests.py::test_h01_huesped_rechaza_rut_chileno_invalido[abc] FAILED [ 88%]
-hotelApp/tests.py::test_h01_huesped_rechaza_rut_chileno_invalido[12345678-0] FAILED [ 91%]
-hotelApp/tests.py::test_h01b_registro_rechaza_rut_chileno_invalido[abc] FAILED [ 94%]
-hotelApp/tests.py::test_h01b_registro_rechaza_rut_chileno_invalido[12345678-0] FAILED [ 97%]
-hotelApp/tests.py::test_h02_zona_horaria_corresponde_a_chile FAILED      [100%]
+hotelApp/tests.py::test_h01_huesped_rechaza_rut_chileno_invalido[abc] PASSED [ 88%]
+hotelApp/tests.py::test_h01_huesped_rechaza_rut_chileno_invalido[12345678-0] PASSED [ 91%]
+hotelApp/tests.py::test_h01b_registro_rechaza_rut_chileno_invalido[abc] PASSED [ 94%]
+hotelApp/tests.py::test_h01b_registro_rechaza_rut_chileno_invalido[12345678-0] PASSED [ 97%]
+hotelApp/tests.py::test_h02_zona_horaria_corresponde_a_chile PASSED      [100%]
 
-=================================== FAILURES ===================================
-______________ test_h01_huesped_rechaza_rut_chileno_invalido[abc] ______________
-
-rut = 'abc'
-
-    @pytest.mark.hallazgo
-    @pytest.mark.parametrize('rut', ['abc', '12345678-0'])
-    def test_h01_huesped_rechaza_rut_chileno_invalido(rut):
-        form = HuespedForm(data={'nombre': 'A', 'apellido': 'B', 'rut': rut,
-                                 'telefono': '+56911111111', 'correo': 'a@test.cl'})
->       assert not form.is_valid()
-E       assert not True
-E        +  where True = is_valid()
-E        +    where is_valid = <HuespedForm bound=True, valid=True, fields=(nombre;apellido;rut;telefono;correo)>.is_valid
-
-hotelApp/tests.py:316: AssertionError
-__________ test_h01_huesped_rechaza_rut_chileno_invalido[12345678-0] ___________
-
-rut = '12345678-0'
-
-    @pytest.mark.hallazgo
-    @pytest.mark.parametrize('rut', ['abc', '12345678-0'])
-    def test_h01_huesped_rechaza_rut_chileno_invalido(rut):
-        form = HuespedForm(data={'nombre': 'A', 'apellido': 'B', 'rut': rut,
-                                 'telefono': '+56911111111', 'correo': 'a@test.cl'})
->       assert not form.is_valid()
-E       assert not True
-E        +  where True = is_valid()
-E        +    where is_valid = <HuespedForm bound=True, valid=True, fields=(nombre;apellido;rut;telefono;correo)>.is_valid
-
-hotelApp/tests.py:316: AssertionError
-_____________ test_h01b_registro_rechaza_rut_chileno_invalido[abc] _____________
-
-rut = 'abc'
-
-    @pytest.mark.hallazgo
-    @pytest.mark.parametrize('rut', ['abc', '12345678-0'])
-    def test_h01b_registro_rechaza_rut_chileno_invalido(rut):
-        form = RegistroClienteForm(data=_datos_registro(rut=rut))
->       assert not form.is_valid()
-E       assert not True
-E        +  where True = is_valid()
-E        +    where is_valid = <RegistroClienteForm bound=True, valid=True, fields=(username;first_name;last_name;email;rut;telefono;password1;password2)>.is_valid
-
-hotelApp/tests.py:324: AssertionError
-_________ test_h01b_registro_rechaza_rut_chileno_invalido[12345678-0] __________
-
-rut = '12345678-0'
-
-    @pytest.mark.hallazgo
-    @pytest.mark.parametrize('rut', ['abc', '12345678-0'])
-    def test_h01b_registro_rechaza_rut_chileno_invalido(rut):
-        form = RegistroClienteForm(data=_datos_registro(rut=rut))
->       assert not form.is_valid()
-E       assert not True
-E        +  where True = is_valid()
-E        +    where is_valid = <RegistroClienteForm bound=True, valid=True, fields=(username;first_name;last_name;email;rut;telefono;password1;password2)>.is_valid
-
-hotelApp/tests.py:324: AssertionError
-__________________ test_h02_zona_horaria_corresponde_a_chile ___________________
-
-    @pytest.mark.hallazgo
-    def test_h02_zona_horaria_corresponde_a_chile():
->       assert settings.TIME_ZONE == 'America/Santiago'
-E       AssertionError: assert 'UTC' == 'America/Santiago'
-E         
-E         - America/Santiago
-E         + UTC
-
-hotelApp/tests.py:330: AssertionError
---------------------------- Captured stderr teardown ---------------------------
-Destroying test database for alias 'default'...
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.12.3-final-0 ________________
 
@@ -123,7 +51,7 @@ Name                                                                       Stmts
 hotelApp/__init__.py                                                           0      0   100%
 hotelApp/admin.py                                                             25      0   100%
 hotelApp/apps.py                                                               4      0   100%
-hotelApp/forms.py                                                            105     13    88%   194, 200-215, 248, 258
+hotelApp/forms.py                                                            111     13    88%   201, 207-222, 255, 265
 hotelApp/migrations/0001_initial.py                                            8      0   100%
 hotelApp/migrations/0002_reserva_cantidad_noches_reserva_precio_total.py       4      0   100%
 hotelApp/migrations/0003_habitacion_imagen.py                                  4      0   100%
@@ -132,14 +60,9 @@ hotelApp/migrations/0005_alter_habitacion_tipo.py                              4
 hotelApp/migrations/0006_alter_habitacion_tipo.py                              4      0   100%
 hotelApp/migrations/__init__.py                                                0      0   100%
 hotelApp/models.py                                                            72      5    93%   19, 88-89, 102, 107
-hotelApp/tests.py                                                            201      2    99%   317, 325
+hotelApp/tests.py                                                            201      0   100%
+hotelApp/validators.py                                                        17      0   100%
 hotelApp/views.py                                                            253     88    65%   16, 28, 30, 45-48, 64-65, 69-78, 87, 97-98, 135-139, 143, 154-155, 168-174, 187-216, 229, 240, 257, 263-270, 275, 283, 293, 307, 315, 326-336, 350, 364-368, 379, 400-412, 423-428, 434, 439-440, 448
 --------------------------------------------------------------------------------------------------------
-TOTAL                                                                        688    108    84%
-=========================== short test summary info ============================
-FAILED hotelApp/tests.py::test_h01_huesped_rechaza_rut_chileno_invalido[abc]
-FAILED hotelApp/tests.py::test_h01_huesped_rechaza_rut_chileno_invalido[12345678-0]
-FAILED hotelApp/tests.py::test_h01b_registro_rechaza_rut_chileno_invalido[abc]
-FAILED hotelApp/tests.py::test_h01b_registro_rechaza_rut_chileno_invalido[12345678-0]
-FAILED hotelApp/tests.py::test_h02_zona_horaria_corresponde_a_chile - Asserti...
-======================== 5 failed, 30 passed in 13.13s =========================
+TOTAL                                                                        711    106    85%
+============================= 35 passed in 13.70s ==============================
